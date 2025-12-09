@@ -1,0 +1,44 @@
+===========================================================
+[가상환경 재설치 가이드] GPU 분석 환경 구축 (Project: rocket)
+===========================================================
+
+[Step 1] 기존 환경 삭제 및 재생성 (초기화)
+터미널(Anaconda Prompt/Miniforge Prompt)을 열고 순서대로 입력하세요.
+
+1. 현재 환경 비활성화
+conda deactivate
+
+2. 기존 'rocket' 가상환경 삭제
+conda remove --name rocket --all -y
+
+3. 새 가상환경 생성 (★핵심: Python 3.10 버전 지정)
+conda create -n rocket python=3.10 -y
+
+4. 가상환경 활성화
+conda activate rocket
+
+
+[Step 2] PyTorch GPU 버전 설치 (핵심)
+NVIDIA 채널을 통해 CUDA 라이브러리까지 한 번에 설치합니다.
+
+conda install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia -y
+
+
+[Step 3] 데이터 분석 필수 라이브러리 설치
+Pandas, Scikit-learn, 시각화 도구(Plotly 등)를 설치합니다.
+
+pip install pandas numpy matplotlib seaborn scikit-learn jupyterlab plotly ipympl
+
+
+[Step 4] 설치 확인 (검증)
+터미널에 'python'을 입력하여 파이썬을 실행한 뒤, 아래 코드를 한 줄씩 입력해보세요.
+
+import torch
+print(torch.cuda.is_available())
+
+# 결과가 True 라고 나오면 성공입니다.
+# 확인 후 exit() 를 입력하여 파이썬을 종료하세요.
+
+
+[Step 5] 주피터 랩 실행
+jupyter lab
